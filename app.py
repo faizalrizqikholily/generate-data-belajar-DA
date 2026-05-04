@@ -48,7 +48,7 @@ def generate_data(n_rows=1000):
             
         data.append([tanggal, prod_name, kategori, harga, jumlah])
 
-    df = pd.DataFrame(data, columns=['Tanggal', 'Produk', 'Kategori', 'Harga', 'Jumlah'])
+    df = pd.DataFrame(data, columns=['tanggal', 'produk', 'kategori', 'harga', 'jumlah'])
     return df
 
 # 2. UI
@@ -70,9 +70,9 @@ df = st.session_state['df']
 
 # 3. Menampilkan Metrik Utama
 col1, col2, col3 = st.columns(3)
-total_sales = (df['Harga'] * df['Jumlah'].fillna(0)).sum()
-total_items = df['Jumlah'].sum()
-avg_price = df['Harga'].mean()
+total_sales = (df['harga'] * df['jumlah'].fillna(0)).sum()
+total_items = df['jumlah'].sum()
+avg_price = df['harga'].mean()
 
 col1.metric("Total Omzet", f"Rp {total_sales:,.0f}")
 col2.metric("Total Produk Terjual", f"{total_items:,.0f} Pcs")
@@ -81,14 +81,14 @@ col3.metric("Rata-rata Harga", f"Rp {avg_price:,.0f}")
 # 4. Visualisasi
 st.subheader("Tren Penjualan per Kategori")
 # Hitung total per kategori
-df_cat = df.groupby('Kategori').agg({'Jumlah': 'sum'}).reset_index()
-fig = px.bar(df_cat, x='Kategori', y='Jumlah', color='Kategori', title="Volume Penjualan Berdasarkan Kategori")
+df_cat = df.groupby('kategori').agg({'jumlah': 'sum'}).reset_index()
+fig = px.bar(df_cat, x='kategori', y='jumlah', color='kategori', title="Volume Penjualan Berdasarkan Kategori")
 st.plotly_chart(fig, use_container_width=True)
 
 # 5. Tabel Data
 st.subheader("Raw Data (Preview)")
 # Format tampilan jumlah agar tidak ada .0 (koma) jika ingin ditampilkan di tabel
-st.dataframe(df.style.format({"Harga": "{:,.0f}", "Jumlah": "{:.0f}"}, na_rep="-"), use_container_width=True)
+st.dataframe(df.style.format({"harga": "{:,.0f}", "jumlah": "{:.0f}"}, na_rep="-"), use_container_width=True)
 
 # 6. Fitur Download
 csv = df.to_csv(index=False).encode('utf-8')
