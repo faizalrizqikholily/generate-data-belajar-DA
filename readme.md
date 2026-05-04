@@ -1,114 +1,165 @@
-# 📊 Data Transaksi Generator
+# 📊 Data Generator & Dashboard Transaksi
 
-Project ini digunakan untuk membuat dataset dummy transaksi penjualan dalam format CSV menggunakan Python. Dataset ini cocok untuk kebutuhan analisis data, dashboard, atau latihan data science.
+![Python](https://img.shields.io/badge/Python-3.x-blue?style=for-the-badge&logo=python&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
+![Plotly](https://img.shields.io/badge/Plotly-3F4F75?style=for-the-badge&logo=plotly&logoColor=white)
 
----
-
-## 📁 Deskripsi
-
-Script ini akan menghasilkan **1000 data transaksi acak** dengan informasi berikut:
-
-- Tanggal transaksi (2021–2023)
-- Nama produk
-- Kategori produk
-- Harga produk
-- Jumlah pembelian (dengan kemungkinan data kosong)
-
-Data akan disimpan dalam file:
-
-```
-data_transaksi.csv
-```
+Aplikasi web interaktif berbasis **Streamlit** untuk menghasilkan (*generate*) data transaksi secara acak dan langsung menampilkan analisis sederhana dalam bentuk metrik dan visualisasi. Cocok untuk kebutuhan pembelajaran, simulasi data, maupun testing dashboard analitik.
 
 ---
 
-## 🛒 Katalog Produk
+## 🔗 Live Demo
 
-Dataset menggunakan beberapa kategori produk:
+- 🚀 **Coba Aplikasi di sini:**  
+  https://generate-data-belajar-da-9ybp4njxabdmqtra27bkks.streamlit.app/
 
-- Elektronik (Laptop, Mouse, Keyboard)
-- Furniture (Meja Kerja, Kursi Kantor)
-- Alat Tulis (Buku Tulis, Pulpen)
-- Pakaian (Kemeja, Celana Jeans)
-- Kebutuhan Pokok (Susu UHT, Beras 5kg)
+💡 Gunakan aplikasi ini untuk generate data dummy, lalu bisa digunakan untuk analisis lebih lanjut atau diintegrasikan ke dashboard lain.
 
 ---
 
-## ⚙️ Cara Menjalankan
+## ✨ Fitur Utama
 
-### 1. Install Dependency
+- 🎲 **Generate Data Otomatis**  
+  Membuat data transaksi acak dengan berbagai kategori dan produk.
 
-Pastikan Python sudah terinstall, lalu install library berikut:
+- 🎛️ **Kontrol Jumlah Data**  
+  Atur jumlah baris data (100 – 5000) langsung dari sidebar.
 
-```bash
-pip install pandas numpy streamlit plotly
-```
+- 🔄 **Regenerate Data**  
+  Klik tombol untuk menghasilkan dataset baru secara instan.
 
-### 2. Jalankan Script (CLI Only)
+- 📊 **Metrik Bisnis Otomatis**  
+  - Total omzet  
+  - Total produk terjual  
+  - Rata-rata harga  
 
-```bash
-python nama_file.py
-```
+- 📈 **Visualisasi Interaktif**  
+  Bar chart untuk melihat distribusi penjualan per kategori.
 
-> Ganti `nama_file.py` dengan nama file Python kamu.
+- 📋 **Preview Data**  
+  Menampilkan tabel data lengkap dengan formatting yang rapi.
 
----
-
-### 3. Jalankan Script (Dashboard Streamlit)
-
-```bash
-streamlit run app.py
-```
-
-
-## 📄 Output
-
-Setelah dijalankan, akan muncul file:
-
-```
-data_transaksi.csv
-```
-
-Contoh isi:
-
-| tanggal     | produk       | kategori         | harga    | jumlah |
-|------------|-------------|------------------|----------|--------|
-| 2022-03-15 | Laptop      | Elektronik       | 15000000 | 2      |
-| 2021-11-02 | Pulpen      | Alat Tulis       | 5000     |        |
-| 2023-07-20 | Kursi Kantor| Furniture        | 850000   | 5      |
+- 📥 **Export CSV**  
+  Download dataset hasil generate dalam format CSV.
 
 ---
 
-## ⚠️ Catatan
+## 📂 Struktur Direktori
 
-- Kolom `jumlah` bisa berisi nilai kosong (`""`) untuk mensimulasikan data missing.
-- Tidak menggunakan nilai float seperti `1.0`, sehingga lebih bersih untuk analisis.
-- Data bersifat acak, jadi setiap run akan menghasilkan dataset berbeda.
-
----
-
-## 🚀 Use Case
-
-Dataset ini bisa digunakan untuk:
-
-- Data Analysis (EDA)
-- Dashboard (Streamlit / Power BI / Tableau)
-- Machine Learning (forecasting, clustering)
-- Latihan cleaning data
+    📁 generate-data/
+    │
+    ├── app.py           # File utama Streamlit (generator & dashboard)
+    ├── requirements.txt # Daftar dependencies
+    └── README.md        # Dokumentasi proyek
 
 ---
 
-## 📌 Struktur Project
+## 🚀 Cara Menjalankan Proyek
 
-```
-.
-├── nama_file.py
-├── data_transaksi.csv
-└── README.md
-```
+### 1. Persiapan Lingkungan
+Pastikan sudah menginstal Python versi **3.8+**.
+
+### 2. Clone Repository
+
+    git clone https://github.com/faizalrizqikholily/generate-data-belajar-da.git
+    cd generate-data-belajar-da
+
+### 3. Install Dependencies
+
+    pip install -r requirements.txt
+
+### 4. Jalankan Aplikasi
+
+    streamlit run app.py
+
+### 5. Akses di Browser
+
+    http://localhost:8501
 
 ---
 
-## ✨ Author
+## 📦 Requirements
 
-Dibuat untuk kebutuhan simulasi dan pembelajaran data analytics.
+Berikut isi file `requirements.txt`:
+
+    streamlit
+    pandas
+    numpy
+    plotly
+
+---
+
+## 🧠 Cara Kerja Aplikasi
+
+- Data dibuat secara acak menggunakan:
+  - `random` → memilih produk & jumlah
+  - `datetime` → generate tanggal transaksi
+  - `numpy` → simulasi missing value (NaN)
+
+- Dataset berisi:
+  - Tanggal transaksi
+  - Nama produk
+  - Kategori
+  - Harga
+  - Jumlah terjual
+
+- Sistem juga mensimulasikan:
+  - Missing value (~10%) untuk skenario real-world data
+
+---
+
+## 📝 Struktur Data
+
+| Kolom     | Deskripsi |
+|----------|----------|
+| `Tanggal` | Tanggal transaksi |
+| `Produk`  | Nama produk |
+| `Kategori`| Kategori produk |
+| `Harga`   | Harga per item |
+| `Jumlah`  | Jumlah terjual (bisa kosong / NaN) |
+
+---
+
+## 🎯 Tujuan Proyek
+
+- Membantu simulasi data transaksi untuk kebutuhan analisis
+- Mendukung proses belajar Data Analysis & Data Visualization
+- Menjadi data source untuk dashboard lain (seperti Business Intel Dashboard)
+
+---
+
+## 📌 Tech Stack
+
+- Python
+- Streamlit
+- Pandas
+- NumPy
+- Plotly
+
+---
+
+## 🔗 Integrasi
+
+Dataset dari aplikasi ini bisa digunakan untuk:
+- Dashboard analisis penjualan
+- Latihan EDA (Exploratory Data Analysis)
+- Testing pipeline data
+
+---
+
+## 🙌 Kontribusi
+
+Feel free untuk fork, improve, atau mengembangkan fitur tambahan 🚀
+
+---
+
+## 📬 Contact
+
+Jika ingin berdiskusi, kolaborasi, atau memberikan feedback:
+
+- 👤 **Faizal Rizqi Kholily**
+- 💼 LinkedIn: https://www.linkedin.com/in/faizalrizqikholily/
+- 📧 Email: faizalrzqkh@gmail.com
+
+Terbuka untuk peluang kerja, freelance, maupun project kolaborasi 🚀
