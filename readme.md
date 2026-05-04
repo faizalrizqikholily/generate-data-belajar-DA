@@ -41,10 +41,10 @@ Dataset menggunakan beberapa kategori produk:
 Pastikan Python sudah terinstall, lalu install library berikut:
 
 ```bash
-pip install pandas numpy
+pip install pandas numpy streamlit plotly
 ```
 
-### 2. Jalankan Script
+### 2. Jalankan Script (CLI Only)
 
 ```bash
 python nama_file.py
@@ -53,6 +53,13 @@ python nama_file.py
 > Ganti `nama_file.py` dengan nama file Python kamu.
 
 ---
+
+### 3. Jalankan Script (Dashboard Streamlit)
+
+```bash
+streamlit run app.py
+```
+
 
 ## 📄 Output
 
